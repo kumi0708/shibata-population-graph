@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10110d">
+<meta name="description" content="新発田市の2005年からの人口・世帯数、年齢構成、町丁目字別の変化を公式オープンデータで読み解く。">
+<title>新発田 人口グラフ | SHIBATA POPULATION MONITOR</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="detail.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="hero"><div class="wrap">
+<div class="stamp"><span>人口観測 / SHIBATA</span><span>新潟県 新発田市</span></div>
+<div class="hero-row"><h1><span>新発田</span> 人口グラフ</h1><p>住民基本台帳をもとに、<br>人口と暮らしの変化を読む。</p></div>
+<nav aria-label="ページ内メニュー"><a href="#trend"><b>01</b> 人口・世帯</a><a href="#ages"><b>02</b> 年齢構成</a><a href="#pyramid"><b>03</b> ピラミッド</a><a href="#districts"><b>04</b> 地区別</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p id="status" role="status">公表データを読み込み中…</p>
+<div id="dashboard" hidden>
+<section class="module trend-module" id="trend" aria-labelledby="trend-title">
+<header class="module-head"><div class="code">01 <span>／</span> LONG VIEW</div><h2 id="trend-title">人口と世帯の推移</h2></header>
+<dl id="snapshot" class="snapshot" aria-label="最新値"></dl>
+<div class="plot-body">
+<div class="plot-toolbar"><div class="legend"><span class="pop-key">人口（左軸・実線）</span><span class="hh-key">世帯数（右軸・破線）</span></div><label class="inline-control"><span>表示の間隔</span><select id="trend-mode"><option value="year">年次</option><option value="month">月次</option></select></label></div>
+<div id="trend-plot" class="plot"></div>
+<div class="inspect"><label for="trend-date">数値を見る</label><select id="trend-date"></select><output id="trend-reading" for="trend-date"></output></div>
+<p id="trend-note" class="note"></p>
+<details><summary>人口・世帯数のデータ表</summary><div id="trend-table" class="table-wrap"></div></details>
+</div>
+</section>
+<section class="module" id="ages" aria-labelledby="ages-title">
+<header class="module-head"><div class="code">02 <span>／</span> AGE STRUCTURE</div><h2 id="ages-title">年齢の構成と高齢化率</h2></header>
+<div class="plot-body">
+<div class="plot-toolbar"><div class="legend"><span class="young-key">0〜14歳</span><span class="work-key">15〜64歳</span><span class="old-key">65歳以上</span><span class="rate-key">高齢化率（右軸）</span></div></div>
+<div id="age-plot" class="plot"></div>
+<p class="note" id="age-note"></p>
+<details><summary>年齢3区分のデータ表</summary><div id="age-table" class="table-wrap"></div></details>
+</div></section>
+<section class="module" id="pyramid" aria-labelledby="pyramid-title">
+<header class="module-head"><div class="code">03 <span>／</span> POPULATION PYRAMID</div><h2 id="pyramid-title">人口ピラミッド</h2></header>
+<div id="pyramid-content"></div>
+</section>
+<section class="module" id="districts" aria-labelledby="districts-title">
+<header class="module-head"><div class="code">04 <span>／</span> DISTRICT CHANGE</div><h2 id="districts-title">町丁目字別の増減</h2></header>
+<div id="district-content"></div>
+</section>
+</div>
+<noscript><p>グラフの表示にはJavaScriptが必要です。下のリンクから市の原表を確認できます。</p></noscript>
+</main>
+<footer><div class="wrap"><h2>出典とライセンス</h2><p><a href="https://www.city.shibata.lg.jp/machidukuri/opendata/1024525.html">新発田市オープンデータ</a>（人口・世帯数、5歳階級別人口、町丁目字別人口・世帯数）／ <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a></p><p>原表をアプリ向けに抽出、照合、集計しています。基準日は各グラフに表示。新発田市の公式アプリではありません。</p><p><a href="https://github.com/kumi0708/shibata-population-graph">ソースコード・データ変換手順（GitHub）</a></p></div></footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
